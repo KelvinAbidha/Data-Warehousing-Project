@@ -3,7 +3,7 @@
 **Author:** Kelvin Abidha  
 **Registration Number:** SCT212-0063/2023  
 **Coursework Deliverable:** NoSQL Data Processing & Graph Data Analytics  
-**Reference Textbook:** *Database System Concepts (7th Edition)*, Chapter 10: Big Data
+**Reference Textbook:** _Database System Concepts (7th Edition)_, Chapter 10: Big Data
 
 ---
 
@@ -63,6 +63,7 @@
 ## 🚀 Quickstart & Reproduction
 
 ### 1. Environment Setup
+
 ```bash
 # Clone the repository
 git clone https://github.com/KelvinAbidha/Data-Warehousing-Project.git
@@ -77,6 +78,7 @@ pip install -r requirements.txt
 ```
 
 ### 2. Infrastructure Setup
+
 ```bash
 # Start lightweight Cassandra (port 9042) and Neo4j (ports 7474, 7687)
 docker compose up -d
@@ -86,6 +88,7 @@ cp .env.example .env
 ```
 
 ### 3. Run Pipelines
+
 ```bash
 # Run ETL Pipeline
 python src/etl.py
@@ -99,3 +102,6 @@ python src/cassandra_manager.py
 # Run Neo4j Graph Analytics
 python src/graph_manager.py
 ```
+
+docker exec cassandra-local
+nodetool tablestats coursework_nse
