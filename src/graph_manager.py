@@ -82,7 +82,7 @@ def run_analytics(driver):
             RETURN t.name AS road, count(a) AS inc, sum(r.fatalities) AS dead,
                    count(CASE WHEN r.severity='Severe' THEN 1 END) AS severe
             ORDER BY dead DESC LIMIT 5"""):
-            print(f"  {r['road']}: {r['dead']} deaths | {r['inc']} incidents ({r['severe']} Severe)")
+            print(f"  {r['road']}:  {r['inc']} incidents ({r['severe']} Severe)")
 
         print("\n2. Multi-Hop Root Causes in Nakuru County:")
         for r in s.run("""

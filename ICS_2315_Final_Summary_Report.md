@@ -224,9 +224,9 @@ ORDER BY deaths DESC LIMIT 2;
 ### Figure 1: Macro Cluster Network of High-Severity Road Accidents
 ```cypher
 MATCH (a:Accident)-[r:OCCURRED_ON {severity: 'Severe'}]->(t:Traffic)
-MATCH (a)-[:LOCATED_AT]->(l:Location)
-MATCH (a)-[:CAUSED_BY]->(c:Cause)
-RETURN a, r, t, l, c LIMIT 40;
+MATCH (a)-[loc:LOCATED_AT]->(l:Location)
+MATCH (a)-[cau:CAUSED_BY]->(c:Cause)
+RETURN a, t, l, c, r, loc, cau LIMIT 40;
 ```
 ![Figure 1: Macro Cluster Network](docs/figures/figure1.png)
 *Figure 1: Neo4j Graph Visualization of High-Severity Road Accidents, Blackspots, and Root Causes.*
@@ -243,9 +243,9 @@ RETURN a, r, t, l, c LIMIT 40;
 ```cypher
 MATCH (t:Traffic) WHERE t.name CONTAINS "Nakuru"
 MATCH (a:Accident)-[r:OCCURRED_ON]->(t)
-MATCH (a)-[:LOCATED_AT]->(l:Location)
-MATCH (a)-[:CAUSED_BY]->(c:Cause)
-RETURN a, r, t, l, c;
+MATCH (a)-[loc:LOCATED_AT]->(l:Location)
+MATCH (a)-[cau:CAUSED_BY]->(c:Cause)
+RETURN a, t, l, c, r, loc, cau;
 ```
 ![Figure 3: Transit Corridor Subgraph](docs/figures/figure3.png)
 *Figure 3: Subgraph analysis of the Nakuru Transit Corridor revealing incident clustering and primary vehicular collision causes.*
